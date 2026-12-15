@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RUMPOFSTEELDRINKS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a2812">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="start">
+  <div>
+    <div class="sun"></div>
+    <h1>RUMPOFSTEELDRINKS</h1>
+    <div class="sub">The 1970s Cocktail Lounge &middot; Est. 1978</div>
+    <button id="start-btn" class="btn big" style="margin-top:34px">&#9654; Press Start</button>
+    <div class="blink">INSERT COIN</div>
+  </div>
+  <div class="credit">8-BIT FUNK SOUNDTRACK &middot; ORIGINAL TUNE IN THE P-FUNK SPIRIT &middot; DRINK RESPONSIBLY</div>
+</div>
+
+<div id="app">
+  <header>
+    <div class="sunset"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" id="logo-glass"></svg></div>
+    <div class="logo">
+      <h1>RUMPOFSTEELDRINKS</h1>
+      <div class="tag">Mixology for the Mothership &middot; Build &middot; Spin &middot; Sip</div>
+    </div>
+    <div class="stripes"></div>
+    <div class="jukebox">
+      <button id="music-btn" class="btn" title="Music on/off">&#9835; ON</button>
+      <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="np"><span id="np-text">NOW PLAYING: STEEL-PLATED BOOTY (8-BIT GROOVE) &middot; </span></div>
+      <input type="range" id="vol" min="0" max="100" value="55" title="Music volume">
+      <button id="sfx-btn" class="btn alt" title="Sound effects on/off">SFX</button>
+    </div>
+  </header>
+
+  <nav>
+    <button data-tab="library" class="on">The Menu</button>
+    <button data-tab="builder">Build-A-Drink</button>
+    <button data-tab="random">Funk-O-Matic</button>
+    <div class="spacer"></div>
+    <span class="count" id="count"></span>
+    <button class="btn alt" id="add-btn" style="margin:0 0 8px">+ Add Drink</button>
+    <button class="btn alt" id="io-btn" style="margin:0 0 8px">Save / Load</button>
+  </nav>
+
+  <main>
+    <!-- LIBRARY -->
+    <section class="view" id="v-library">
+      <div class="panel list-panel">
+        <input type="search" id="search" placeholder="Search drinks, spirits, ingredients...">
+        <div class="filters" id="src-filters"></div>
+        <div class="filters" id="base-filters"></div>
+        <div id="drink-list"></div>
+      </div>
+      <div class="panel detail" id="detail"></div>
+    </section>
+
+    <!-- BUILDER -->
+    <section class="view hidden" id="v-builder">
+      <div class="panel pantry">
+        <h2>The Back Bar</h2>
+        <div class="pixel" style="font-size:12px;color:var(--cream-dk);margin-bottom:10px">TAP A BOTTLE TO POUR IT IN. USE + / &minus; TO ADJUST.</div>
+        <input type="search" id="pantry-search" placeholder="Find a bottle..." style="width:100%;margin-bottom:10px">
+        <div class="cats" id="pantry-cats"></div>
+        <div class="pantry-items" id="pantry-items"></div>
+      </div>
+      <div class="build-side">
+        <div class="panel">
+          <div class="shaker-glass" id="build-glass"></div>
+          <div class="opts" style="margin-top:10px">
+            <div><label class="f">Glass</label><select id="b-glass"></select></div>
+            <div><label class="f">Method</label><select id="b-method"></select></div>
+            <div><label class="f">Base</label><select id="b-base"></select></div>
+            <div><label class="f">Garnish</label><select id="b-garnish"></select></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>The Pour</h3>
+          <div class="recipe-rows" id="b-rows"></div>
+          <div class="meters" id="b-meters" style="margin-top:12px"></div>
+          <div class="advice" id="b-advice"></div>
+          <label class="f">Name it</label>
+          <div style="display:flex;gap:6px"><input type="text" id="b-name" style="flex:1" placeholder="The Funky ..."><button class="btn alt" id="b-namegen" title="Name it for me">&#127922;</button></div>
+          <div class="d-actions">
+            <button class="btn green" id="b-mix">Mix It!</button>
+            <button class="btn" id="b-save">Save to Menu</button>
+            <button class="btn red" id="b-clear">Dump</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RANDOM -->
+    <section class="view hidden" id="v-random">
+      <div class="panel machine">
+        <div class="marquee">FUNK-O-MATIC 3000</div>
+        <div class="bulbs" id="bulbs"></div>
+        <div class="reels" id="reels">
+          <div class="reel"></div><div class="reel"></div><div class="reel"></div>
+        </div>
+        <div class="modes" id="r-modes">
+          <button class="chip on" data-mode="pick">Pick from the Menu</button>
+          <button class="chip" data-mode="invent">Mad Bartender Invents</button>
+        </div>
+        <div class="modes" id="r-bases"></div>
+        <div class="lever-row"><button class="btn big" id="spin-btn">&#9733; Pull the Lever &#9733;</button></div>
+      </div>
+      <div class="panel result" id="r-result">
+        <div class="empty"><div>PULL THE LEVER, BABY.<br><br>THE MACHINE WILL PICK A DRINK FROM YOUR MENU,<br>OR THE MAD BARTENDER WILL INVENT A NEW ONE.</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="modal"><div class="panel box" id="modal-box"></div></div>
+<input type="file" id="import-file" accept=".json,application/json" class="hidden">
+
+<script src="drinks.js"></script>
+<script src="music.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
