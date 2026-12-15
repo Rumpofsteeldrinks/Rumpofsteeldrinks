@@ -6,7 +6,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rnd = a => a[Math.floor(Math.random() * a.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const isPhone = () => matchMedia('(max-width: 760px)').matches; // must match the @media width in style.css
+const isPhone = () => matchMedia('(max-width: 700px)').matches; // must match the @media width in style.css
 
 /* ================= Storage ================= */
 const STORE_KEY = 'rumpofsteeldrinks.v1';

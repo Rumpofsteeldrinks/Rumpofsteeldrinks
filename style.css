@@ -218,8 +218,64 @@ label.f { display: block; font-family: var(--pixel); font-size: 12px; text-trans
 
 .back-btn { display: none; }
 
-/* ---------- Phones (keep 760px in sync with isPhone() in app.js) ---------- */
-@media (max-width: 760px) {
+/* ---------- Touch screens (phones, tablets, touch laptops): bigger targets, no zoom-on-focus ---------- */
+@media (pointer: coarse) {
+  body { -webkit-tap-highlight-color: transparent; }
+  .chip { padding: 7px 11px; }
+  .rr button { width: 34px; height: 34px; }
+  input[type=text], input[type=search], select, textarea { font-size: 16px; } /* under 16px makes iOS zoom in on focus */
+}
+
+/* ---------- Tablets: iPad mini to iPad Pro portrait, iPad Air landscape (701-1180px) ---------- */
+@media (min-width: 701px) and (max-width: 1180px) {
+  #app { height: 100vh; height: 100dvh; grid-template-columns: minmax(0, 1fr); } /* never wider than the screen */
+  header { flex-wrap: wrap; padding: calc(10px + env(safe-area-inset-top)) 18px 12px; gap: 10px 14px; }
+  .sunset { width: 60px; height: 60px; }
+  .sunset svg { width: 42px; height: 42px; }
+  .logo { min-width: 0; }
+  .logo h1 { font-size: 28px; white-space: nowrap; }
+  .logo .tag { font-size: 10px; letter-spacing: 2px; }
+  .stripes, .jukebox .np { display: none; }
+  .jukebox { margin-left: auto; }
+  nav { padding: 10px 18px 0; min-width: 0; }
+  nav button { font-size: 17px; padding: 10px 16px 8px; white-space: nowrap; }
+  nav .count { display: none; }
+  .view { padding: 16px 18px calc(18px + env(safe-area-inset-bottom)); }
+
+  /* Menu: list + recipe side by side, recipe's glass stacked above its text */
+  #v-library { grid-template-columns: 300px minmax(0, 1fr); gap: 16px; }
+  .detail { padding: 18px 20px; }
+  .d-top { grid-template-columns: 1fr; gap: 14px; }
+  .glassbox { max-width: 230px; width: 100%; margin: 0 auto; }
+  .glassbox svg { height: 210px; }
+  .d-title { font-size: 32px; }
+
+  /* Build-A-Drink */
+  #v-builder { grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; }
+  .pantry-items { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
+
+  /* Funk-O-Matic: machine on top, result below */
+  #v-random { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .machine { max-width: 640px; width: 100%; margin: 0 auto; }
+  .result { padding: 18px 20px; }
+  .result .d-top { grid-template-columns: 210px minmax(0, 1fr); gap: 22px; }
+
+  .modal .box { width: min(720px, 92vw); max-height: 88dvh; }
+}
+/* tablets with room to spare (iPad Pro portrait, iPad Air landscape) */
+@media (min-width: 1000px) and (max-width: 1180px) {
+  nav .count, .jukebox .np { display: block; }
+  .jukebox .np { width: 120px; }
+  #v-library { grid-template-columns: 340px minmax(0, 1fr); }
+  .d-top { grid-template-columns: 190px minmax(0, 1fr); gap: 22px; }
+  .glassbox { margin: 0; }
+  #v-random { grid-template-columns: 460px minmax(0, 1fr); }
+  .result .d-top { grid-template-columns: 1fr; }
+  .result .glassbox { margin: 0 auto; }
+}
+
+/* ---------- Phones (keep 700px in sync with isPhone() in app.js) ---------- */
+@media (max-width: 700px) {
   body { font-size: 15px; -webkit-tap-highlight-color: transparent; }
   #app { height: 100vh; height: 100dvh; }
 
