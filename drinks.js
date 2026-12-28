@@ -395,7 +395,7 @@ const PHONE_CARDS = [
     ["1.5 oz Dry Curaçao","1.0 oz Fresh Orange Juice","0.5 oz Fresh Lemon Juice","3.5 oz Brut Prosecco","1.0 oz Soda Water","4 dashes Orange Bitters","2 drops Orange Blossom","2-3 drops 5:1 Saline"],
     "Expressed Orange Peel or Orange Slice",
     "Add dry curaçao, orange juice, lemon juice, orange bitters, orange blossom, and saline to a large wine glass. Fill the glass with large, solid ice and stir 5–10 seconds to chill. Pour in cold brut prosecco slowly down the side, then the soda water. Give one single gentle vertical lift with a barspoon to weave the layers without popping the bubbles. The fresh lemon does the work here: it balances the curaçao and orange juice, so no syrup is needed. Express an orange peel over the top and drop it in, or garnish with an orange slice.",
-    "House original. Brighter and drier than the first Orange Ali: fresh lemon in, syrup out.", ["house","spritz","bubbly","citrus"], 'house'),
+    "House original. Brighter and drier than the first Orange Ali: fresh lemon in, syrup out. Too tart? Add 0.25 oz simple syrup with the juices.", ["house","spritz","bubbly","citrus"], 'house'),
 ];
 CLASSICS.push(...PHONE_CARDS);
 
