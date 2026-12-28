@@ -1,6 +1,6 @@
 // Offline support: caches the app files so it opens with no connection.
 // Bump VERSION whenever any file changes so phones pick up the update.
-const VERSION = 'rumpdrinks-v2';
+const VERSION = 'rumpdrinks-v3';
 const FILES = ['./', 'index.html', 'style.css', 'drinks.js', 'music.js', 'app.js', 'manifest.webmanifest',
   'icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
